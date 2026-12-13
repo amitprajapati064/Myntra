@@ -1,38 +1,135 @@
+
 public class Product {
 
-    int productId;
-    int brand;
-    int category;
-    double price;
-    int size;
-    int discount;
-    float rating;
-    boolean stock;
+    private final String productId;
+    private final String productName;
+    private final String description;
 
-    Product(int productId, int brand, int category, double price, int size, int discount, float rating, boolean stock) {
+    private final Brand brand;
+    private final Category category;
+
+    private final double price;
+    private final int discount;
+
+    private final Size size;
+    private final String color;
+
+    private final float rating;
+    private int stockQuantity;
+
+    //==================================================================================================================
+    // Constructor
+    //==================================================================================================================
+
+    public Product(String productId, String productName, String description, Brand brand, Category category, double price, Size size, String color, int discount, float rating, int stockQuantity) {
 
         this.productId = productId;
+        this.productName = productName;
+        this.description = description;
+
         this.brand = brand;
         this.category = category;
+
         this.price = price;
-        this.size = size;
         this.discount = discount;
+
+        this.size = size;
+        this.color = color;
+
         this.rating = rating;
-        this.stock = stock;
+        this.stockQuantity = stockQuantity;
     }
 
-    void display() {
+    //==================================================================================================================
+    // Getter Methods
+    //==================================================================================================================
+
+    public String getProductId() {
+        return productId;
+    }
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public Brand getBrand() {
+        return brand;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public Size getSize() {
+        return size;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public int getDiscount() {
+        return discount;
+    }
+
+    public float getRating() {
+        return rating;
+    }
+
+    public int getStockQuantity() {
+        return stockQuantity;
+    }
+
+    // Stock Availability
+    public boolean isInStock() {
+        return stockQuantity > 0;
+    }
+
+    // Reduce Product Stock
+    public boolean reduceStock(int quantity) {
+
+        if (quantity <= 0 || quantity > stockQuantity) {
+            return false;
+        }
+
+        stockQuantity -= quantity;
+
+        return true;
+    }
+
+    // Calculate Discounted Price
+    public double getFinalPrice() {
+
+        return price - (price * discount / 100.0);
+    }
+
+    //==================================================================================================================
+    // Display Method
+    //==================================================================================================================
+
+    public void display() {
 
         System.out.println("----------------------------");
-        System.out.println("Product ID : " + productId);
-        System.out.println("Brand      : " + brand);
-        System.out.println("Category   : " + category);
-        System.out.println("Price      : Rs. " + price);
-        System.out.println("Size       : " + size);
-        System.out.println("Discount   : " + discount + "%");
-        System.out.println("Rating     : " + rating);
-        System.out.println("In Stock   : " + stock);
+        System.out.println("Product ID   : " + productId);
+        System.out.println("Product Name : " + productName);
+        System.out.println("Description  : " + description);
+        System.out.println("Brand        : " + brand);
+        System.out.println("Category     : " + category);
+        System.out.println("Price        : Rs. " + price);
+        System.out.println("Size         : " + size);
+        System.out.println("Color        : " + color);
+        System.out.println("Discount     : " + discount + "%");
+        System.out.println("Rating       : " + rating);
+        System.out.println("Stock        : " + stockQuantity);
+        System.out.println("In Stock     : " + isInStock());
         System.out.println("----------------------------");
     }
 }
-
