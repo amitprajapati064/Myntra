@@ -23,6 +23,57 @@ public class Product {
 
     public Product(String productId, String productName, String description, Brand brand, Category category, double price, Size size, String color, int discount, float rating, int stockQuantity) {
 
+        // Validate Product ID
+        if (productId == null || productId.isBlank()) {
+            throw new IllegalArgumentException("Product ID cannot be empty.");
+        }
+
+        // Validate Product Name
+        if (productName == null || productName.isBlank()) {
+            throw new IllegalArgumentException("Product Name cannot be empty.");
+        }
+
+        // Validate Description
+        if (description == null || description.isBlank()) {
+            throw new IllegalArgumentException("Product Description cannot be empty.");
+        }
+
+        // Validate Brand
+        if (brand == null) {
+            throw new IllegalArgumentException("Brand cannot be null.");
+        }
+
+        // Validate Category
+        if (category == null) {
+            throw new IllegalArgumentException("Category cannot be null.");
+        }
+
+        // Validate Price
+        if (!Double.isFinite(price) || price <= 0) {
+            throw new IllegalArgumentException("Product price must be a valid positive number.");
+        }
+
+        // Validate Size
+        if (size == null) {
+            throw new IllegalArgumentException("Size cannot be null.");
+        }
+
+        // Validate Color
+        if (color == null || color.isBlank()) {
+            throw new IllegalArgumentException("Product color cannot be empty.");
+        }
+
+        // Validate Discount
+        if (discount < 0 || discount > 100) {
+            throw new IllegalArgumentException("Discount must be between 0 and 100.");
+        }
+
+        // Validate Rating
+        if (!Float.isFinite(rating) || rating < 0.0f || rating > 5.0f) {
+            throw new IllegalArgumentException("Rating must be between 0 and 5.");
+        }
+
+
         this.productId = productId;
         this.productName = productName;
         this.description = description;
@@ -45,51 +96,63 @@ public class Product {
     //==================================================================================================================
 
     public String getProductId() {
+
         return productId;
     }
 
     public String getProductName() {
+
         return productName;
     }
 
     public String getDescription() {
+
         return description;
     }
 
     public Brand getBrand() {
+
         return brand;
     }
 
     public Category getCategory() {
+
         return category;
     }
 
     public double getPrice() {
+
         return price;
     }
 
     public Size getSize() {
+
         return size;
     }
 
     public String getColor() {
+
         return color;
     }
 
     public int getDiscount() {
+
         return discount;
     }
 
     public float getRating() {
+
         return rating;
     }
 
     public int getStockQuantity() {
+
         return stockQuantity;
     }
 
     // Stock Availability
     public boolean isInStock() {
+
         return stockQuantity > 0;
     }
 

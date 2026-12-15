@@ -8,6 +8,7 @@ public class Myntra {
 
         // Product creation
         Product[] products = {
+
                 // Western Wear
                 new Product("PRD-100101", "Classic Denim Jacket", "Blue regular fit denim jacket for men", Brand.ROUDSTER, Category.WESTERN_WEAR, 2499, Size.L, "Blue", 20, 4.5f, 25),
 
@@ -213,14 +214,20 @@ public class Myntra {
                             System.out.print("Enter Category: ");
                             String categoryInput = sc.nextLine();
 
-                            Brand brand = Brand.valueOf(brandInput.trim().toUpperCase());
-                            Category category = Category.valueOf(categoryInput.trim().toUpperCase());
+                            try {
+                                Brand brand = Brand.valueOf(brandInput.trim().toUpperCase());
+                                Category category = Category.valueOf(categoryInput.trim().toUpperCase());
 
-                            int brandCategoryCount = search.searchByBrandAndCategory(brand, category);
+                                int count = search.searchByBrandAndCategory(brand, category);
 
-                            if (brandCategoryCount == 0) {
-                                System.out.println("No product found.");
+                                if (count == 0) {
+                                    System.out.println("No products found for this brand and category.");
+                                }
+
+                            } catch (IllegalArgumentException e) {
+                                System.out.println("Invalid Brand or Category! Please enter valid values.");
                             }
+
                             break;
 
                         case 4:
@@ -327,21 +334,17 @@ public class Myntra {
                             System.out.print("Enter Brand: ");
                             String brandInput = sc.nextLine();
 
-                            System.out.print("Enter Category: ");
-                            String categoryInput = sc.nextLine();
-
                             try {
                                 Brand brand = Brand.valueOf(brandInput.trim().toUpperCase());
-                                Category category = Category.valueOf(categoryInput.trim().toUpperCase());
 
-                                int brandCategoryCount = search.searchByBrandAndCategory(brand, category);
+                                int brandCount = filter.filterByBrand(brand);
 
-                                if (brandCategoryCount == 0) {
-                                    System.out.println("No product found.");
+                                if (brandCount == 0) {
+                                    System.out.println("No products found for this brand.");
                                 }
 
                             } catch (IllegalArgumentException e) {
-                                System.out.println("Invalid Brand or Category! Please enter a valid value.");
+                                System.out.println("Invalid Brand! Please enter a valid brand.");
                             }
 
                             break;
@@ -353,14 +356,19 @@ public class Myntra {
                             System.out.print("Enter Category: ");
                             String categoryInput = sc.nextLine();
 
-                            Category category = Category.valueOf(categoryInput.trim().toUpperCase()
-                            );
+                            try {
+                                Category category = Category.valueOf(categoryInput.trim().toUpperCase());
 
-                            int categoryCount = filter.filterByCategory(category);
+                                int categoryCount = filter.filterByCategory(category);
 
-                            if (categoryCount == 0) {
-                                System.out.println("No products found in this category.");
+                                if (categoryCount == 0) {
+                                    System.out.println("No products found in this category.");
+                                }
+
+                            } catch (IllegalArgumentException e) {
+                                System.out.println("Invalid Category! Please enter a valid category.");
                             }
+
                             break;
 
                         case 5:
@@ -369,13 +377,19 @@ public class Myntra {
                             System.out.print("Enter Size: ");
                             String sizeInput = sc.nextLine();
 
-                            Size size = Size.valueOf(sizeInput.trim().toUpperCase());
+                            try {
+                                Size size = Size.valueOf(sizeInput.trim().toUpperCase());
 
-                            int sizeCount = filter.filterBySize(size);
+                                int sizeCount = filter.filterBySize(size);
 
-                            if (sizeCount == 0) {
-                                System.out.println("No products found for this size.");
+                                if (sizeCount == 0) {
+                                    System.out.println("No products found for this size.");
+                                }
+
+                            } catch (IllegalArgumentException e) {
+                                System.out.println("Invalid Size! Please enter a valid size.");
                             }
+
                             break;
 
                         case 6:
