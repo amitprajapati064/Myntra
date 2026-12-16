@@ -1,4 +1,6 @@
 
+import java.util.ArrayList;
+
 public class Filter {
 
     private final Product[] products;
@@ -11,259 +13,240 @@ public class Filter {
     // Filter by Maximum Price
     //==================================================================================================================
 
-    int filter(double maxPrice) {
+    Product[] filter(double maxPrice) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getPrice() <= maxPrice) {
-
-                products[i].display();
-                count++;
+            if (product.getPrice() <= maxPrice) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Filter by Price Range
     //==================================================================================================================
 
-    int filter(int minPrice, int maxPrice) {
+    Product[] filter(int minPrice, int maxPrice) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getPrice() >= minPrice && products[i].getPrice() <= maxPrice) {
-
-                products[i].display();
-                count++;
+            if (product.getPrice() >= minPrice && product.getPrice() <= maxPrice) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Filter by Brand and Maximum Price
     //==================================================================================================================
 
-    int filter(Brand brand, double maxPrice) {
+    Product[] filter(Brand brand, double maxPrice) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getBrand() == brand && products[i].getPrice() <= maxPrice) {
-
-                products[i].display();
-                count++;
+            if (product.getBrand() == brand && product.getPrice() <= maxPrice) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Filter by Brand, Size and Category
     //==================================================================================================================
 
-    int filter(Brand brand, Size size, Category category) {
+    Product[] filter(Brand brand, Size size, Category category) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getBrand() == brand && products[i].getSize() == size && products[i].getCategory() == category) {
+            if (product.getBrand() == brand &&
+                    product.getSize() == size &&
+                    product.getCategory() == category) {
 
-                products[i].display();
-                count++;
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Filter by Maximum Price and Minimum Discount
     //==================================================================================================================
 
-    int filter(double maxPrice, int minDiscount) {
+    Product[] filter(double maxPrice, int minDiscount) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getPrice() <= maxPrice && products[i].getDiscount() >= minDiscount) {
+            if (product.getPrice() <= maxPrice &&
+                    product.getDiscount() >= minDiscount) {
 
-                products[i].display();
-                count++;
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Filter by Minimum Rating and Minimum Price
     //==================================================================================================================
 
-    int filter(float minRating, int minPrice) {
+    Product[] filter(float minRating, int minPrice) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getRating() >= minRating && products[i].getPrice() >= minPrice) {
+            if (product.getRating() >= minRating &&
+                    product.getPrice() >= minPrice) {
 
-                products[i].display();
-                count++;
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
-    // Filter by Stock Availability
+    // Filter by Availability
     //==================================================================================================================
 
-    int filter(boolean availability) {
+    Product[] filter(boolean availability) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].isInStock() == availability) {
-
-                products[i].display();
-                count++;
+            if (product.isInStock() == availability) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Filter by Brand
     //==================================================================================================================
 
-    int filterByBrand(Brand brand) {
+    Product[] filterByBrand(Brand brand) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getBrand() == brand) {
-
-                products[i].display();
-                count++;
+            if (product.getBrand() == brand) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Filter by Category
     //==================================================================================================================
 
-    int filterByCategory(Category category) {
+    Product[] filterByCategory(Category category) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getCategory() == category) {
-
-                products[i].display();
-                count++;
+            if (product.getCategory() == category) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Filter by Size
     //==================================================================================================================
 
-    int filterBySize(Size size) {
+    Product[] filterBySize(Size size) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getSize() == size) {
-
-                products[i].display();
-                count++;
+            if (product.getSize() == size) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Filter by Color
     //==================================================================================================================
 
-    int filterByColor(String color) {
+    Product[] filterByColor(String color) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getColor().equalsIgnoreCase(color)) {
-
-                products[i].display();
-                count++;
+            if (product.getColor().equalsIgnoreCase(color)) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Filter by Minimum Rating
     //==================================================================================================================
 
-    int filterByMinimumRating(float minRating) {
+    Product[] filterByMinimumRating(float minRating) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getRating() >= minRating) {
-
-                products[i].display();
-                count++;
+            if (product.getRating() >= minRating) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Filter by Minimum Discount
     //==================================================================================================================
 
-    int filterByMinimumDiscount(int minDiscount) {
+    Product[] filterByMinimumDiscount(int minDiscount) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getDiscount() >= minDiscount) {
-
-                products[i].display();
-                count++;
+            if (product.getDiscount() >= minDiscount) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 }

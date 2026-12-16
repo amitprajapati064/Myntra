@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Search {
 
     private final Product[] products;
@@ -10,199 +12,186 @@ public class Search {
     // Search by Product ID
     //==================================================================================================================
 
-    int searchByProductId(String productId) {
+    Product[] searchByProductId(String productId) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getProductId().equalsIgnoreCase(productId)) {
-
-                products[i].display();
-                count++;
+            if (product.getProductId().equalsIgnoreCase(productId)) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Search by Brand and Maximum Price
     //==================================================================================================================
 
-    int searchByBrandAndMaxPrice(Brand brand, double maxPrice) {
+    Product[] searchByBrandAndMaxPrice(Brand brand, double maxPrice) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getBrand() == brand && products[i].getPrice() <= maxPrice) {
+            if (product.getBrand() == brand &&
+                    product.getPrice() <= maxPrice) {
 
-                products[i].display();
-                count++;
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Search by Brand and Category
     //==================================================================================================================
 
-    int searchByBrandAndCategory(Brand brand, Category category) {
+    Product[] searchByBrandAndCategory(Brand brand, Category category) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getBrand() == brand && products[i].getCategory() == category) {
-
-                products[i].display();
-                count++;
+            if (product.getBrand() == brand && product.getCategory() == category) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Search by Brand, Category and Size
     //==================================================================================================================
 
-    int searchByBrandCategoryAndSize(Brand brand, Category category, Size size) {
+    Product[] searchByBrandCategoryAndSize(Brand brand, Category category, Size size) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getBrand() == brand && products[i].getCategory() == category && products[i].getSize() == size) {
+            if (product.getBrand() == brand &&
+                    product.getCategory() == category &&
+                    product.getSize() == size) {
 
-                products[i].display();
-                count++;
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Search by Product Name
     //==================================================================================================================
 
-    int searchByProductName(String productName) {
+    Product[] searchByProductName(String productName) {
+        ArrayList<Product> result = new ArrayList<>();
 
-        int count = 0;
+        for (Product product : products) {
 
-        for (int i = 0; i < products.length; i++) {
-
-            if (products[i].getProductName().equalsIgnoreCase(productName)) {
-
-                products[i].display();
-                count++;
+            if (product.getProductName().toLowerCase().contains(productName.toLowerCase())) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Search by Keyword in Product Name or Description
     //==================================================================================================================
 
-    int searchByKeyword(String keyword) {
+    Product[] searchByKeyword(String keyword) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getProductName().toLowerCase().contains(keyword.toLowerCase()) || products[i].getDescription().toLowerCase().contains(keyword.toLowerCase())) {
+            if (product.getProductName().toLowerCase().contains(keyword.toLowerCase()) || product.getDescription().toLowerCase().contains(keyword.toLowerCase()) || product.getColor().equalsIgnoreCase(keyword)) {
 
-                products[i].display();
-                count++;
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Search by Color
     //==================================================================================================================
 
-    int searchByColor(String color) {
+    Product[] searchByColor(String color) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getColor().equalsIgnoreCase(color)) {
-
-                products[i].display();
-                count++;
+            if (product.getColor().equalsIgnoreCase(color)) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Search by Category
     //==================================================================================================================
 
-    int searchByCategory(Category category) {
+    Product[] searchByCategory(Category category) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getCategory() == category) {
-
-                products[i].display();
-                count++;
+            if (product.getCategory() == category) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Search by Minimum Rating
     //==================================================================================================================
 
-    int searchByMinimumRating(float minRating) {
+    Product[] searchByMinimumRating(float minRating) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getRating() >= minRating) {
-
-                products[i].display();
-                count++;
+            if (product.getRating() >= minRating) {
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 
     //==================================================================================================================
     // Search by Brand and Color
     //==================================================================================================================
 
-    int searchByBrandAndColor(Brand brand, String color) {
+    Product[] searchByBrandAndColor(Brand brand, String color) {
 
-        int count = 0;
+        ArrayList<Product> result = new ArrayList<>();
 
-        for (int i = 0; i < products.length; i++) {
+        for (Product product : products) {
 
-            if (products[i].getBrand() == brand && products[i].getColor().equalsIgnoreCase(color)) {
+            if (product.getBrand() == brand &&
+                    product.getColor().equalsIgnoreCase(color)) {
 
-                products[i].display();
-                count++;
+                result.add(product);
             }
         }
 
-        return count;
+        return result.toArray(new Product[0]);
     }
 }

@@ -137,17 +137,8 @@ public class Myntra {
 
         do {
 
-            System.out.println("\n================================");
-            System.out.println("       WELCOME TO MYNTRA");
-            System.out.println("================================");
+            displayMainMenu();
 
-            System.out.println("1. Search Product");
-            System.out.println("2. Filter Products");
-            System.out.println("3. Sort Products");
-            System.out.println("4. Shopping Cart");
-            System.out.println("5. Exit");
-
-            System.out.print("\nEnter your choice: ");
             if (sc.hasNextInt()) {
                 choice = sc.nextInt();
             } else {
@@ -163,12 +154,7 @@ public class Myntra {
 
                     int searchChoice;
 
-                    System.out.println("\n========== SEARCH PRODUCTS ==========");
-                    System.out.println("1. Search by Product ID");
-                    System.out.println("2. Search by Product Name");
-                    System.out.println("3. Search by Brand and Category");
-                    System.out.println("4. Search by Keyword");
-                    System.out.println("5. Back to Main Menu");
+                    displaySearchMenu();
 
                     System.out.print("\nEnter your choice: ");
                     if (sc.hasNextInt()) {
@@ -185,11 +171,14 @@ public class Myntra {
                             System.out.print("Enter Product ID: ");
                             String productId = sc.next();
 
-                            int idCount = search.searchByProductId(productId);
+                            Product[] foundProducts = search.searchByProductId(productId);
 
-                            if (idCount == 0) {
+                            if (foundProducts.length == 0) {
                                 System.out.println("No product found.");
+                            } else {
+                                displayProducts(foundProducts);
                             }
+
                             break;
 
                         case 2:
@@ -198,11 +187,14 @@ public class Myntra {
                             System.out.print("Enter Product Name: ");
                             String productName = sc.nextLine();
 
-                            int nameCount = search.searchByProductName(productName);
+                            Product[] nameResults = search.searchByProductName(productName);
 
-                            if (nameCount == 0) {
+                            if (nameResults.length == 0) {
                                 System.out.println("No product found.");
+                            } else {
+                                displayProducts(nameResults);
                             }
+
                             break;
 
                         case 3:
@@ -218,10 +210,12 @@ public class Myntra {
                                 Brand brand = Brand.valueOf(brandInput.trim().toUpperCase());
                                 Category category = Category.valueOf(categoryInput.trim().toUpperCase());
 
-                                int count = search.searchByBrandAndCategory(brand, category);
+                                Product[] brandCategoryResults = search.searchByBrandAndCategory(brand, category);
 
-                                if (count == 0) {
+                                if (brandCategoryResults.length == 0) {
                                     System.out.println("No products found for this brand and category.");
+                                } else {
+                                    displayProducts(brandCategoryResults);
                                 }
 
                             } catch (IllegalArgumentException e) {
@@ -236,11 +230,14 @@ public class Myntra {
                             System.out.print("Enter Keyword: ");
                             String keyword = sc.nextLine();
 
-                            int keywordCount = search.searchByKeyword(keyword);
+                            Product[] keywordResults = search.searchByKeyword(keyword);
 
-                            if (keywordCount == 0) {
+                            if (keywordResults.length == 0) {
                                 System.out.println("No product found.");
+                            } else {
+                                displayProducts(keywordResults);
                             }
+
                             break;
 
                         case 5:
@@ -253,18 +250,12 @@ public class Myntra {
                     break;
 
                 //Filter Operation
+
                 case 2:
 
                     int filterChoice;
 
-                    System.out.println("\n========== FILTER PRODUCTS ==========");
-                    System.out.println("1. Filter by Maximum Price");
-                    System.out.println("2. Filter by Price Range");
-                    System.out.println("3. Filter by Brand");
-                    System.out.println("4. Filter by Category");
-                    System.out.println("5. Filter by Size");
-                    System.out.println("6. Filter by Color");
-                    System.out.println("7. Back to Main Menu");
+                    displayFilterMenu();
 
                     System.out.print("\nEnter your choice: ");
                     if (sc.hasNextInt()) {
@@ -283,11 +274,14 @@ public class Myntra {
                             if (sc.hasNextDouble()) {
                                 double maxPrice = sc.nextDouble();
 
-                                int maxPriceCount = filter.filter(maxPrice);
+                                Product[] maxPriceResults = filter.filter(maxPrice);
 
-                                if (maxPriceCount == 0) {
+                                if (maxPriceResults.length == 0) {
                                     System.out.println("No products found within this price.");
+                                } else {
+                                    displayProducts(maxPriceResults);
                                 }
+
                             } else {
                                 System.out.println("Invalid input! Please enter a valid price.");
                                 sc.next();
@@ -307,11 +301,15 @@ public class Myntra {
                                     int rangeMaxPrice = sc.nextInt();
 
                                     if (rangeMinPrice <= rangeMaxPrice) {
-                                        int priceRangeCount = filter.filter(rangeMinPrice, rangeMaxPrice);
 
-                                        if (priceRangeCount == 0) {
+                                        Product[] priceRangeResults = filter.filter(rangeMinPrice, rangeMaxPrice);
+
+                                        if (priceRangeResults.length == 0) {
                                             System.out.println("No products found in this price range.");
+                                        } else {
+                                            displayProducts(priceRangeResults);
                                         }
+
                                     } else {
                                         System.out.println("Minimum price cannot be greater than maximum price.");
                                     }
@@ -325,8 +323,8 @@ public class Myntra {
                                 System.out.println("Invalid minimum price! Enter a number.");
                                 sc.next();
                             }
-                            break;
 
+                            break;
 
                         case 3:
                             sc.nextLine();
@@ -337,10 +335,12 @@ public class Myntra {
                             try {
                                 Brand brand = Brand.valueOf(brandInput.trim().toUpperCase());
 
-                                int brandCount = filter.filterByBrand(brand);
+                                Product[] brandResults = filter.filterByBrand(brand);
 
-                                if (brandCount == 0) {
+                                if (brandResults.length == 0) {
                                     System.out.println("No products found for this brand.");
+                                } else {
+                                    displayProducts(brandResults);
                                 }
 
                             } catch (IllegalArgumentException e) {
@@ -348,7 +348,6 @@ public class Myntra {
                             }
 
                             break;
-
 
                         case 4:
                             sc.nextLine();
@@ -359,10 +358,12 @@ public class Myntra {
                             try {
                                 Category category = Category.valueOf(categoryInput.trim().toUpperCase());
 
-                                int categoryCount = filter.filterByCategory(category);
+                                Product[] categoryResults = filter.filterByCategory(category);
 
-                                if (categoryCount == 0) {
+                                if (categoryResults.length == 0) {
                                     System.out.println("No products found in this category.");
+                                } else {
+                                    displayProducts(categoryResults);
                                 }
 
                             } catch (IllegalArgumentException e) {
@@ -380,10 +381,12 @@ public class Myntra {
                             try {
                                 Size size = Size.valueOf(sizeInput.trim().toUpperCase());
 
-                                int sizeCount = filter.filterBySize(size);
+                                Product[] sizeResults = filter.filterBySize(size);
 
-                                if (sizeCount == 0) {
+                                if (sizeResults.length == 0) {
                                     System.out.println("No products found for this size.");
+                                } else {
+                                    displayProducts(sizeResults);
                                 }
 
                             } catch (IllegalArgumentException e) {
@@ -398,11 +401,14 @@ public class Myntra {
                             System.out.print("Enter Color: ");
                             String color = sc.nextLine();
 
-                            int colorCount = filter.filterByColor(color);
+                            Product[] colorResults = filter.filterByColor(color);
 
-                            if (colorCount == 0) {
+                            if (colorResults.length == 0) {
                                 System.out.println("No products found for this color.");
+                            } else {
+                                displayProducts(colorResults);
                             }
+
                             break;
 
                         case 7:
@@ -416,6 +422,7 @@ public class Myntra {
                     break;
 
 
+
                 // Sort Operation
                 case 3: {
 
@@ -423,12 +430,7 @@ public class Myntra {
 
                     do {
 
-                        System.out.println("\n========== SORT PRODUCTS ==========");
-                        System.out.println("1. Price: Low to High");
-                        System.out.println("2. Price: High to Low");
-                        System.out.println("3. Rating: High to Low");
-                        System.out.println("4. Discount: High to Low");
-                        System.out.println("5. Back to Main Menu");
+                        displaySortMenu();
 
                         System.out.print("Enter your choice: ");
                         if (sc.hasNextInt()) {
@@ -444,36 +446,32 @@ public class Myntra {
                             case 1: {
                                 Product[] sortedProducts = sort.sortByPriceLowToHigh();
 
-                                for (Product product : sortedProducts) {
-                                    product.display();
-                                }
+                                displayProducts(sortedProducts);
+
                                 break;
                             }
 
                             case 2: {
                                 Product[] sortedProducts = sort.sortByPriceHighToLow();
 
-                                for (Product product : sortedProducts) {
-                                    product.display();
-                                }
+                                displayProducts(sortedProducts);
+
                                 break;
                             }
 
                             case 3: {
                                 Product[] sortedProducts = sort.sortByRatingHighToLow();
 
-                                for (Product product : sortedProducts) {
-                                    product.display();
-                                }
+                                displayProducts(sortedProducts);
+
                                 break;
                             }
 
                             case 4: {
                                 Product[] sortedProducts = sort.sortByDiscountHighToLow();
 
-                                for (Product product : sortedProducts) {
-                                    product.display();
-                                }
+                                displayProducts(sortedProducts);
+
                                 break;
                             }
 
@@ -499,13 +497,7 @@ public class Myntra {
 
                     do {
 
-                        System.out.println("\n========== SHOPPING CART ==========");
-                        System.out.println("1. Add Product to Cart");
-                        System.out.println("2. Remove Product from Cart");
-                        System.out.println("3. View Cart");
-                        System.out.println("4. Update Product Quantity");
-                        System.out.println("5. Checkout");
-                        System.out.println("6. Back to Main Menu");
+                        displayCartMenu();
 
                         System.out.print("\nEnter your choice: ");
                         if (sc.hasNextInt()) {
@@ -627,8 +619,74 @@ public class Myntra {
                     System.out.println("Invalid choice. Try again.");
             }
 
-        } while (choice != 5);
+        }
+        while (choice != 5);
 
         sc.close();
     }
+    void displayMainMenu() {
+
+        System.out.println("\n================================");
+        System.out.println("       WELCOME TO MYNTRA");
+        System.out.println("================================");
+
+        System.out.println("1. Search Product");
+        System.out.println("2. Filter Products");
+        System.out.println("3. Sort Products");
+        System.out.println("4. Shopping Cart");
+        System.out.println("5. Exit");
+
+        System.out.print("\nEnter your choice: ");
+    }
+
+    void displaySearchMenu() {
+
+        System.out.println("\n========== SEARCH PRODUCTS ==========");
+        System.out.println("1. Search by Product ID");
+        System.out.println("2. Search by Product Name");
+        System.out.println("3. Search by Brand and Category");
+        System.out.println("4. Search by Keyword");
+        System.out.println("5. Back to Main Menu");
+    }
+
+    void displayFilterMenu() {
+
+        System.out.println("\n========== FILTER PRODUCTS ==========");
+        System.out.println("1. Filter by Maximum Price");
+        System.out.println("2. Filter by Price Range");
+        System.out.println("3. Filter by Brand");
+        System.out.println("4. Filter by Category");
+        System.out.println("5. Filter by Size");
+        System.out.println("6. Filter by Color");
+        System.out.println("7. Back to Main Menu");
+    }
+
+    void displaySortMenu() {
+
+        System.out.println("\n========== SORT PRODUCTS ==========");
+        System.out.println("1. Price: Low to High");
+        System.out.println("2. Price: High to Low");
+        System.out.println("3. Rating: High to Low");
+        System.out.println("4. Discount: High to Low");
+        System.out.println("5. Back to Main Menu");
+    }
+
+    void displayCartMenu() {
+
+        System.out.println("\n========== SHOPPING CART ==========");
+        System.out.println("1. Add Product to Cart");
+        System.out.println("2. Remove Product from Cart");
+        System.out.println("3. View Cart");
+        System.out.println("4. Update Product Quantity");
+        System.out.println("5. Checkout");
+        System.out.println("6. Back to Main Menu");
+    }
+
+    void displayProducts(Product[] products) {
+
+        for (Product product : products) {
+            product.display();
+        }
+    }
+
 }
