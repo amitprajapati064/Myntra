@@ -6,8 +6,545 @@ public class Myntra {
 
         Scanner sc = new Scanner(System.in);
 
+        initializeApplication(sc);
+
+        sc.close();
+    }
+
+    void initializeApplication(Scanner sc) {
+
         // Product creation
-        Product[] products = {
+        Product[] products = createProducts();
+
+        // Creating objects
+        Search search = new Search(products);
+        Filter filter = new Filter(products);
+        Sort sort = new Sort(products);
+        Cart cart = new Cart();
+
+        // Running the application
+        runApplication(sc, search, filter, sort, cart, products);
+    }
+
+    void runApplication(Scanner sc, Search search, Filter filter,
+                        Sort sort, Cart cart, Product[] products) {
+
+        int choice;
+
+        do {
+
+            displayMainMenu();
+
+            if (sc.hasNextInt()) {
+                choice = sc.nextInt();
+            } else {
+                System.out.println("Invalid input! Please enter a number.");
+                sc.next();
+                choice = 0;
+            }
+
+            switch (choice) {
+
+                case 1:
+                    handleSearch(sc, search);
+                    break;
+
+                case 2:
+                    handleFilter(sc, filter);
+                    break;
+
+                case 3:
+                    handleSort(sc, sort);
+                    break;
+
+                case 4:
+                    handleCart(sc, cart, products);
+                    break;
+
+                case 5:
+                    System.out.println("Thank you for visiting Myntra!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+
+        } while (choice != 5);
+    }
+
+    void displayMainMenu() {
+
+        System.out.println("\n================================");
+        System.out.println("       WELCOME TO MYNTRA");
+        System.out.println("================================");
+
+        System.out.println("1. Search Product");
+        System.out.println("2. Filter Products");
+        System.out.println("3. Sort Products");
+        System.out.println("4. Shopping Cart");
+        System.out.println("5. Exit");
+
+        System.out.print("\nEnter your choice: ");
+    }
+
+    void displaySearchMenu() {
+
+        System.out.println("\n========== SEARCH PRODUCTS ==========");
+        System.out.println("1. Search by Product ID");
+        System.out.println("2. Search by Product Name");
+        System.out.println("3. Search by Brand and Category");
+        System.out.println("4. Search by Keyword");
+        System.out.println("5. Back to Main Menu");
+    }
+
+    void displayFilterMenu() {
+
+        System.out.println("\n========== FILTER PRODUCTS ==========");
+        System.out.println("1. Filter by Maximum Price");
+        System.out.println("2. Filter by Price Range");
+        System.out.println("3. Filter by Brand");
+        System.out.println("4. Filter by Category");
+        System.out.println("5. Filter by Size");
+        System.out.println("6. Filter by Color");
+        System.out.println("7. Back to Main Menu");
+    }
+
+    void displaySortMenu() {
+
+        System.out.println("\n========== SORT PRODUCTS ==========");
+        System.out.println("1. Price: Low to High");
+        System.out.println("2. Price: High to Low");
+        System.out.println("3. Rating: High to Low");
+        System.out.println("4. Discount: High to Low");
+        System.out.println("5. Back to Main Menu");
+    }
+
+    void displayCartMenu() {
+
+        System.out.println("\n========== SHOPPING CART ==========");
+        System.out.println("1. Add Product to Cart");
+        System.out.println("2. Remove Product from Cart");
+        System.out.println("3. View Cart");
+        System.out.println("4. Update Product Quantity");
+        System.out.println("5. Checkout");
+        System.out.println("6. Back to Main Menu");
+    }
+
+    void displayProducts(Product[] products) {
+
+        for (Product product : products) {
+            product.display();
+        }
+    }
+
+    void handleSearch(Scanner sc, Search search) {
+
+        int searchChoice;
+
+        displaySearchMenu();
+
+        System.out.print("\nEnter your choice: ");
+
+        if (sc.hasNextInt()) {
+            searchChoice = sc.nextInt();
+        } else {
+            System.out.println("Invalid input! Please enter a number.");
+            sc.next();
+            return;
+        }
+
+        switch (searchChoice) {
+
+            case 1:
+                System.out.print("Enter Product ID: ");
+                String productId = sc.next();
+
+                Product[] foundProducts = search.searchByProductId(productId);
+
+                if (foundProducts.length == 0) {
+                    System.out.println("No product found.");
+                } else {
+                    displayProducts(foundProducts);
+                }
+                break;
+
+            case 2:
+                sc.nextLine();
+
+                System.out.print("Enter Product Name: ");
+                String productName = sc.nextLine();
+
+                Product[] nameResults = search.searchByProductName(productName);
+
+                if (nameResults.length == 0) {
+                    System.out.println("No product found.");
+                } else {
+                    displayProducts(nameResults);
+                }
+                break;
+
+            case 3:
+                sc.nextLine();
+
+                System.out.print("Enter Brand: ");
+                String brandInput = sc.nextLine();
+
+                System.out.print("Enter Category: ");
+                String categoryInput = sc.nextLine();
+
+                try {
+                    Brand brand = Brand.valueOf(brandInput.trim().toUpperCase());
+                    Category category = Category.valueOf(categoryInput.trim().toUpperCase());
+
+                    Product[] results = search.searchByBrandAndCategory(brand, category);
+
+                    if (results.length == 0) {
+                        System.out.println("No products found for this brand and category.");
+                    } else {
+                        displayProducts(results);
+                    }
+
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Invalid Brand or Category!");
+                }
+                break;
+
+            case 4:
+                sc.nextLine();
+
+                System.out.print("Enter Keyword: ");
+                String keyword = sc.nextLine();
+
+                Product[] keywordResults = search.searchByKeyword(keyword);
+
+                if (keywordResults.length == 0) {
+                    System.out.println("No product found.");
+                } else {
+                    displayProducts(keywordResults);
+                }
+                break;
+
+            case 5:
+                System.out.println("Returning to Main Menu...");
+                break;
+
+            default:
+                System.out.println("Invalid search choice.");
+        }
+    }
+
+    void handleFilter(Scanner sc, Filter filter) {
+
+        int filterChoice;
+
+        displayFilterMenu();
+
+        System.out.print("\nEnter your choice: ");
+
+        if (sc.hasNextInt()) {
+            filterChoice = sc.nextInt();
+        } else {
+            System.out.println("Invalid input! Please enter a number.");
+            sc.next();
+            return;
+        }
+
+        switch (filterChoice) {
+
+            case 1:
+                System.out.print("Enter Maximum Price: ");
+
+                if (sc.hasNextDouble()) {
+                    double maxPrice = sc.nextDouble();
+
+                    Product[] results = filter.filter(maxPrice);
+
+                    if (results.length == 0) {
+                        System.out.println("No products found within this price.");
+                    } else {
+                        displayProducts(results);
+                    }
+
+                } else {
+                    System.out.println("Invalid input! Please enter a valid price.");
+                    sc.next();
+                }
+                break;
+
+            case 2:
+                System.out.print("Enter Minimum Price: ");
+
+                if (sc.hasNextInt()) {
+                    int minPrice = sc.nextInt();
+
+                    System.out.print("Enter Maximum Price: ");
+
+                    if (sc.hasNextInt()) {
+                        int maxPrice = sc.nextInt();
+
+                        if (minPrice <= maxPrice) {
+
+                            Product[] results = filter.filter(minPrice, maxPrice);
+
+                            if (results.length == 0) {
+                                System.out.println("No products found in this price range.");
+                            } else {
+                                displayProducts(results);
+                            }
+
+                        } else {
+                            System.out.println("Minimum price cannot be greater than maximum price.");
+                        }
+
+                    } else {
+                        System.out.println("Invalid maximum price! Enter a number.");
+                        sc.next();
+                    }
+
+                } else {
+                    System.out.println("Invalid minimum price! Enter a number.");
+                    sc.next();
+                }
+                break;
+
+            case 3:
+                sc.nextLine();
+
+                System.out.print("Enter Brand: ");
+                String brandInput = sc.nextLine();
+
+                try {
+                    Brand brand = Brand.valueOf(brandInput.trim().toUpperCase());
+
+                    Product[] results = filter.filterByBrand(brand);
+
+                    if (results.length == 0) {
+                        System.out.println("No products found for this brand.");
+                    } else {
+                        displayProducts(results);
+                    }
+
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Invalid Brand! Please enter a valid brand.");
+                }
+                break;
+
+            case 4:
+                sc.nextLine();
+
+                System.out.print("Enter Category: ");
+                String categoryInput = sc.nextLine();
+
+                try {
+                    Category category = Category.valueOf(categoryInput.trim().toUpperCase());
+
+                    Product[] results = filter.filterByCategory(category);
+
+                    if (results.length == 0) {
+                        System.out.println("No products found in this category.");
+                    } else {
+                        displayProducts(results);
+                    }
+
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Invalid Category! Please enter a valid category.");
+                }
+                break;
+
+            case 5:
+                sc.nextLine();
+
+                System.out.print("Enter Size: ");
+                String sizeInput = sc.nextLine();
+
+                try {
+                    Size size = Size.valueOf(sizeInput.trim().toUpperCase());
+
+                    Product[] results = filter.filterBySize(size);
+
+                    if (results.length == 0) {
+                        System.out.println("No products found for this size.");
+                    } else {
+                        displayProducts(results);
+                    }
+
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Invalid Size! Please enter a valid size.");
+                }
+                break;
+
+            case 6:
+                sc.nextLine();
+
+                System.out.print("Enter Color: ");
+                String color = sc.nextLine();
+
+                Product[] results = filter.filterByColor(color);
+
+                if (results.length == 0) {
+                    System.out.println("No products found for this color.");
+                } else {
+                    displayProducts(results);
+                }
+                break;
+
+            case 7:
+                System.out.println("Returning to Main Menu...");
+                break;
+
+            default:
+                System.out.println("Invalid filter choice.");
+        }
+    }
+
+
+    void handleSort(Scanner sc, Sort sort) {
+
+        int sortChoice;
+
+        do {
+            displaySortMenu();
+
+            System.out.print("Enter your choice: ");
+
+            if (sc.hasNextInt()) {
+                sortChoice = sc.nextInt();
+            } else {
+                System.out.println("Invalid input! Please enter a number.");
+                sc.next();
+                sortChoice = 0;
+            }
+
+            switch (sortChoice) {
+
+                case 1:
+                    displayProducts(sort.sortByPriceLowToHigh());
+                    break;
+
+                case 2:
+                    displayProducts(sort.sortByPriceHighToLow());
+                    break;
+
+                case 3:
+                    displayProducts(sort.sortByRatingHighToLow());
+                    break;
+
+                case 4:
+                    displayProducts(sort.sortByDiscountHighToLow());
+                    break;
+
+                case 5:
+                    System.out.println("Returning to Main Menu...");
+                    break;
+
+                default:
+                    System.out.println("Invalid sorting choice.");
+            }
+
+        } while (sortChoice != 5);
+    }
+
+
+    void handleCart(Scanner sc, Cart cart, Product[] products) {
+
+        int cartChoice;
+
+        do {
+            displayCartMenu();
+
+            System.out.print("\nEnter your choice: ");
+
+            if (sc.hasNextInt()) {
+                cartChoice = sc.nextInt();
+            } else {
+                System.out.println("Invalid input! Please enter a number.");
+                sc.next();
+                cartChoice = 0;
+            }
+
+            switch (cartChoice) {
+
+                case 1: {
+                    System.out.println("\n========== ADD PRODUCT TO CART ==========");
+
+                    System.out.print("Enter Product ID: ");
+                    String productId = sc.next();
+
+                    Product selectedProduct = null;
+
+                    for (Product product : products) {
+                        if (product.getProductId().equalsIgnoreCase(productId)) {
+                            selectedProduct = product;
+                            break;
+                        }
+                    }
+
+                    if (selectedProduct == null) {
+                        System.out.println("Product not found.");
+                    } else {
+                        selectedProduct.display();
+
+                        System.out.print("Enter Quantity: ");
+
+                        if (sc.hasNextInt()) {
+                            int quantity = sc.nextInt();
+                            cart.addToCart(selectedProduct, quantity);
+                        } else {
+                            System.out.println("Invalid input! Please enter a valid quantity.");
+                            sc.next();
+                        }
+                    }
+                    break;
+                }
+
+                case 2:
+                    System.out.println("\n========== REMOVE PRODUCT FROM CART ==========");
+
+                    System.out.print("Enter Product ID: ");
+                    String removeId = sc.next();
+
+                    cart.removeFromCart(removeId);
+                    break;
+
+                case 3:
+                    System.out.println("\n========== VIEW SHOPPING CART ==========");
+                    cart.viewCart();
+                    break;
+
+                case 4:
+                    System.out.println("\n========== UPDATE PRODUCT QUANTITY ==========");
+
+                    System.out.print("Enter Product ID: ");
+                    String updateId = sc.next();
+
+                    System.out.print("Enter New Quantity: ");
+
+                    if (sc.hasNextInt()) {
+                        int newQuantity = sc.nextInt();
+                        cart.updateQuantity(updateId, newQuantity);
+                    } else {
+                        System.out.println("Invalid input! Please enter a valid quantity.");
+                        sc.next();
+                    }
+                    break;
+
+                case 5:
+                    cart.checkout(sc);
+                    break;
+
+                case 6:
+                    System.out.println("Returning to Main Menu...");
+                    break;
+
+                default:
+                    System.out.println("Invalid cart choice.");
+            }
+
+        } while (cartChoice != 6);
+    }
+    Product[] createProducts(){
+
+        Product[] products  ={
 
                 // Western Wear
                 new Product("PRD-100101", "Classic Denim Jacket", "Blue regular fit denim jacket for men", Brand.ROUDSTER, Category.WESTERN_WEAR, 2499, Size.L, "Blue", 20, 4.5f, 25),
@@ -119,574 +656,7 @@ public class Myntra {
                 new Product("PRD-100150", "Premium Cabin Trolley", "Hard shell cabin size travel trolley", Brand.CAPREZZE, Category.BAGS_AND_LUGGAGE, 4999, Size.FREE_SIZE, "Black", 15, 4.7f, 8)
 
         };
-
-        // Creating Search object
-        Search search = new Search(products);
-
-        // Creating Filter object
-        Filter filter = new Filter(products);
-
-        // Creating Sort object
-        Sort sort = new Sort(products);
-
-        //Creating Cart object
-        Cart cart = new Cart();
-
-
-        int choice;
-
-        do {
-
-            displayMainMenu();
-
-            if (sc.hasNextInt()) {
-                choice = sc.nextInt();
-            } else {
-                System.out.println("Invalid input! Please enter a number.");
-                sc.next();
-                choice = 0;
-            }
-
-            switch (choice) {
-
-                // Search Operations
-                case 1:
-
-                    int searchChoice;
-
-                    displaySearchMenu();
-
-                    System.out.print("\nEnter your choice: ");
-                    if (sc.hasNextInt()) {
-                        searchChoice = sc.nextInt();
-                    } else {
-                        System.out.println("Invalid input! Please enter a number.");
-                        sc.next();
-                        searchChoice = 0;
-                    }
-
-                    switch (searchChoice) {
-
-                        case 1:
-                            System.out.print("Enter Product ID: ");
-                            String productId = sc.next();
-
-                            Product[] foundProducts = search.searchByProductId(productId);
-
-                            if (foundProducts.length == 0) {
-                                System.out.println("No product found.");
-                            } else {
-                                displayProducts(foundProducts);
-                            }
-
-                            break;
-
-                        case 2:
-                            sc.nextLine();
-
-                            System.out.print("Enter Product Name: ");
-                            String productName = sc.nextLine();
-
-                            Product[] nameResults = search.searchByProductName(productName);
-
-                            if (nameResults.length == 0) {
-                                System.out.println("No product found.");
-                            } else {
-                                displayProducts(nameResults);
-                            }
-
-                            break;
-
-                        case 3:
-                            sc.nextLine();
-
-                            System.out.print("Enter Brand: ");
-                            String brandInput = sc.nextLine();
-
-                            System.out.print("Enter Category: ");
-                            String categoryInput = sc.nextLine();
-
-                            try {
-                                Brand brand = Brand.valueOf(brandInput.trim().toUpperCase());
-                                Category category = Category.valueOf(categoryInput.trim().toUpperCase());
-
-                                Product[] brandCategoryResults = search.searchByBrandAndCategory(brand, category);
-
-                                if (brandCategoryResults.length == 0) {
-                                    System.out.println("No products found for this brand and category.");
-                                } else {
-                                    displayProducts(brandCategoryResults);
-                                }
-
-                            } catch (IllegalArgumentException e) {
-                                System.out.println("Invalid Brand or Category! Please enter valid values.");
-                            }
-
-                            break;
-
-                        case 4:
-                            sc.nextLine();
-
-                            System.out.print("Enter Keyword: ");
-                            String keyword = sc.nextLine();
-
-                            Product[] keywordResults = search.searchByKeyword(keyword);
-
-                            if (keywordResults.length == 0) {
-                                System.out.println("No product found.");
-                            } else {
-                                displayProducts(keywordResults);
-                            }
-
-                            break;
-
-                        case 5:
-                            System.out.println("Returning to Main Menu...");
-                            break;
-
-                        default:
-                            System.out.println("Invalid search choice.");
-                    }
-                    break;
-
-                //Filter Operation
-
-                case 2:
-
-                    int filterChoice;
-
-                    displayFilterMenu();
-
-                    System.out.print("\nEnter your choice: ");
-                    if (sc.hasNextInt()) {
-                        filterChoice = sc.nextInt();
-                    } else {
-                        System.out.println("Invalid input! Please enter a number.");
-                        sc.next();
-                        filterChoice = 0;
-                    }
-
-                    switch (filterChoice) {
-
-                        case 1:
-                            System.out.print("Enter Maximum Price: ");
-
-                            if (sc.hasNextDouble()) {
-                                double maxPrice = sc.nextDouble();
-
-                                Product[] maxPriceResults = filter.filter(maxPrice);
-
-                                if (maxPriceResults.length == 0) {
-                                    System.out.println("No products found within this price.");
-                                } else {
-                                    displayProducts(maxPriceResults);
-                                }
-
-                            } else {
-                                System.out.println("Invalid input! Please enter a valid price.");
-                                sc.next();
-                            }
-
-                            break;
-
-                        case 2:
-                            System.out.print("Enter Minimum Price: ");
-
-                            if (sc.hasNextInt()) {
-                                int rangeMinPrice = sc.nextInt();
-
-                                System.out.print("Enter Maximum Price: ");
-
-                                if (sc.hasNextInt()) {
-                                    int rangeMaxPrice = sc.nextInt();
-
-                                    if (rangeMinPrice <= rangeMaxPrice) {
-
-                                        Product[] priceRangeResults = filter.filter(rangeMinPrice, rangeMaxPrice);
-
-                                        if (priceRangeResults.length == 0) {
-                                            System.out.println("No products found in this price range.");
-                                        } else {
-                                            displayProducts(priceRangeResults);
-                                        }
-
-                                    } else {
-                                        System.out.println("Minimum price cannot be greater than maximum price.");
-                                    }
-
-                                } else {
-                                    System.out.println("Invalid maximum price! Enter a number.");
-                                    sc.next();
-                                }
-
-                            } else {
-                                System.out.println("Invalid minimum price! Enter a number.");
-                                sc.next();
-                            }
-
-                            break;
-
-                        case 3:
-                            sc.nextLine();
-
-                            System.out.print("Enter Brand: ");
-                            String brandInput = sc.nextLine();
-
-                            try {
-                                Brand brand = Brand.valueOf(brandInput.trim().toUpperCase());
-
-                                Product[] brandResults = filter.filterByBrand(brand);
-
-                                if (brandResults.length == 0) {
-                                    System.out.println("No products found for this brand.");
-                                } else {
-                                    displayProducts(brandResults);
-                                }
-
-                            } catch (IllegalArgumentException e) {
-                                System.out.println("Invalid Brand! Please enter a valid brand.");
-                            }
-
-                            break;
-
-                        case 4:
-                            sc.nextLine();
-
-                            System.out.print("Enter Category: ");
-                            String categoryInput = sc.nextLine();
-
-                            try {
-                                Category category = Category.valueOf(categoryInput.trim().toUpperCase());
-
-                                Product[] categoryResults = filter.filterByCategory(category);
-
-                                if (categoryResults.length == 0) {
-                                    System.out.println("No products found in this category.");
-                                } else {
-                                    displayProducts(categoryResults);
-                                }
-
-                            } catch (IllegalArgumentException e) {
-                                System.out.println("Invalid Category! Please enter a valid category.");
-                            }
-
-                            break;
-
-                        case 5:
-                            sc.nextLine();
-
-                            System.out.print("Enter Size: ");
-                            String sizeInput = sc.nextLine();
-
-                            try {
-                                Size size = Size.valueOf(sizeInput.trim().toUpperCase());
-
-                                Product[] sizeResults = filter.filterBySize(size);
-
-                                if (sizeResults.length == 0) {
-                                    System.out.println("No products found for this size.");
-                                } else {
-                                    displayProducts(sizeResults);
-                                }
-
-                            } catch (IllegalArgumentException e) {
-                                System.out.println("Invalid Size! Please enter a valid size.");
-                            }
-
-                            break;
-
-                        case 6:
-                            sc.nextLine();
-
-                            System.out.print("Enter Color: ");
-                            String color = sc.nextLine();
-
-                            Product[] colorResults = filter.filterByColor(color);
-
-                            if (colorResults.length == 0) {
-                                System.out.println("No products found for this color.");
-                            } else {
-                                displayProducts(colorResults);
-                            }
-
-                            break;
-
-                        case 7:
-                            System.out.println("Returning to Main Menu...");
-                            break;
-
-                        default:
-                            System.out.println("Invalid filter choice.");
-                    }
-
-                    break;
-
-
-
-                // Sort Operation
-                case 3: {
-
-                    int sortChoice;
-
-                    do {
-
-                        displaySortMenu();
-
-                        System.out.print("Enter your choice: ");
-                        if (sc.hasNextInt()) {
-                            sortChoice = sc.nextInt();
-                        } else {
-                            System.out.println("Invalid input! Please enter a number.");
-                            sc.next();
-                            sortChoice = 0;
-                        }
-
-                        switch (sortChoice) {
-
-                            case 1: {
-                                Product[] sortedProducts = sort.sortByPriceLowToHigh();
-
-                                displayProducts(sortedProducts);
-
-                                break;
-                            }
-
-                            case 2: {
-                                Product[] sortedProducts = sort.sortByPriceHighToLow();
-
-                                displayProducts(sortedProducts);
-
-                                break;
-                            }
-
-                            case 3: {
-                                Product[] sortedProducts = sort.sortByRatingHighToLow();
-
-                                displayProducts(sortedProducts);
-
-                                break;
-                            }
-
-                            case 4: {
-                                Product[] sortedProducts = sort.sortByDiscountHighToLow();
-
-                                displayProducts(sortedProducts);
-
-                                break;
-                            }
-
-                            case 5:
-                                System.out.println("Returning to Main Menu...");
-                                break;
-
-                            default:
-                                System.out.println("Invalid sorting choice.");
-                        }
-
-                    } while (sortChoice != 5);
-
-                    break;
-                }
-
-
-
-                // Shopping Cart Operations
-                case 4: {
-
-                    int cartChoice;
-
-                    do {
-
-                        displayCartMenu();
-
-                        System.out.print("\nEnter your choice: ");
-                        if (sc.hasNextInt()) {
-                            cartChoice = sc.nextInt();
-                        } else {
-                            System.out.println("Invalid input! Please enter a number.");
-                            sc.next();
-                            cartChoice = 0;
-                        }
-
-                        switch (cartChoice) {
-
-                            case 1: {
-
-                                System.out.println("\n========== ADD PRODUCT TO CART ==========");
-
-                                System.out.print("Enter Product ID: ");
-                                String productId = sc.next();
-
-                                Product selectedProduct = null;
-
-                                // Find product using Product ID
-                                for (Product product : products) {
-
-                                    if (product.getProductId().equalsIgnoreCase(productId)) {
-
-                                        selectedProduct = product;
-                                        break;
-                                    }
-                                }
-
-                                // Check whether product exists
-                                if (selectedProduct == null) {
-
-                                    System.out.println("Product not found.");
-
-                                } else {
-
-                                    selectedProduct.display();
-
-                                    System.out.print("Enter Quantity: ");
-
-                                    if (sc.hasNextInt()) {
-                                        int quantity = sc.nextInt();
-                                        cart.addToCart(selectedProduct, quantity);
-                                    } else {
-                                        System.out.println("Invalid input! Please enter a valid quantity.");
-                                        sc.next();
-                                    }
-
-                                }
-
-                                break;
-                            }
-
-                            case 2: {
-
-                                System.out.println("\n========== REMOVE PRODUCT FROM CART ==========");
-
-                                System.out.print("Enter Product ID: ");
-                                String productId = sc.next();
-
-                                cart.removeFromCart(productId);
-
-                                break;
-                            }
-
-                            case 3:
-
-                                System.out.println("\n========== VIEW SHOPPING CART ==========");
-
-                                cart.viewCart();
-
-                                break;
-
-                            case 4: {
-
-                                System.out.println("\n========== UPDATE PRODUCT QUANTITY ==========");
-
-                                System.out.print("Enter Product ID: ");
-                                String productId = sc.next();
-
-                                System.out.print("Enter New Quantity: ");
-
-                                if (sc.hasNextInt()) {
-                                    int newQuantity = sc.nextInt();
-                                    cart.updateQuantity(productId, newQuantity);
-                                } else {
-                                    System.out.println("Invalid input! Please enter a valid quantity.");
-                                    sc.next();
-                                }
-
-                                break;
-                            }
-
-                            case 5:
-                                cart.checkout(sc);
-                                break;
-
-                            case 6:
-                                System.out.println("Returning to Main Menu...");
-                                break;
-
-                            default:
-                                System.out.println("Invalid cart choice.");
-                        }
-
-                    } while (cartChoice != 6);
-
-                    break;
-                }
-
-
-                case 5:
-                    System.out.println("Thank you for visiting Myntra!");
-                    break;
-
-                default:
-                    System.out.println("Invalid choice. Try again.");
-            }
-
-        }
-        while (choice != 5);
-
-        sc.close();
-    }
-    void displayMainMenu() {
-
-        System.out.println("\n================================");
-        System.out.println("       WELCOME TO MYNTRA");
-        System.out.println("================================");
-
-        System.out.println("1. Search Product");
-        System.out.println("2. Filter Products");
-        System.out.println("3. Sort Products");
-        System.out.println("4. Shopping Cart");
-        System.out.println("5. Exit");
-
-        System.out.print("\nEnter your choice: ");
-    }
-
-    void displaySearchMenu() {
-
-        System.out.println("\n========== SEARCH PRODUCTS ==========");
-        System.out.println("1. Search by Product ID");
-        System.out.println("2. Search by Product Name");
-        System.out.println("3. Search by Brand and Category");
-        System.out.println("4. Search by Keyword");
-        System.out.println("5. Back to Main Menu");
-    }
-
-    void displayFilterMenu() {
-
-        System.out.println("\n========== FILTER PRODUCTS ==========");
-        System.out.println("1. Filter by Maximum Price");
-        System.out.println("2. Filter by Price Range");
-        System.out.println("3. Filter by Brand");
-        System.out.println("4. Filter by Category");
-        System.out.println("5. Filter by Size");
-        System.out.println("6. Filter by Color");
-        System.out.println("7. Back to Main Menu");
-    }
-
-    void displaySortMenu() {
-
-        System.out.println("\n========== SORT PRODUCTS ==========");
-        System.out.println("1. Price: Low to High");
-        System.out.println("2. Price: High to Low");
-        System.out.println("3. Rating: High to Low");
-        System.out.println("4. Discount: High to Low");
-        System.out.println("5. Back to Main Menu");
-    }
-
-    void displayCartMenu() {
-
-        System.out.println("\n========== SHOPPING CART ==========");
-        System.out.println("1. Add Product to Cart");
-        System.out.println("2. Remove Product from Cart");
-        System.out.println("3. View Cart");
-        System.out.println("4. Update Product Quantity");
-        System.out.println("5. Checkout");
-        System.out.println("6. Back to Main Menu");
-    }
-
-    void displayProducts(Product[] products) {
-
-        for (Product product : products) {
-            product.display();
-        }
+        return products;
     }
 
 }
